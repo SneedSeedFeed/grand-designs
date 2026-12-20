@@ -1,4 +1,4 @@
-Hun/P'o split:
+Hun/P'o split (salvaged from journey-to-the-east since I didn't like the rest of the mod):
 - Synopsis: Like the two saulots theory, you split your Hun and P'o across two bodies. If you continue as the Hun, you have golconda (or a golconda-like effect) with only non-impulsive/evil personality traits but your P'o seeks to destroy you. If you play as a P'o it's like a new game plus, you get some benefits of being split but none of the buffs the NPC version would get.
 - Requirements to start: Have achieved Hun and P'o (duh)
 - Research (have low gen blood sorc on retainer or yourself then grab useful books) -> Gather power (low gen blood sorc) -> Ritual -> Spawn nemesis
