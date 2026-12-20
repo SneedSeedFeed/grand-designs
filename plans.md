@@ -40,7 +40,7 @@ Reclaiming the inheritance (better name needed):
 - Rewards, this gets a dedicated section cuz I think there's a lot of moving parts here.
 	- you become a bloodline that may only embrace kinain with mytherceria, blood sorcery and a new discipline you create.
 	- new discpline:
-		- Name??????
+		- Name?????? Enigmatica is the only one I've come up with so far.
 		- Like a mytherceria 2. I think it would more directly copy powers of the fae. It's a direct adaptation of their knowledge, created deliberately with the benefit of hindsight from the kiasyd.
 		- Shouldn't overlap with existing disciplines too much ideally. I think the process of making it would be finding a selection of things that fae can do that vampires can't and working from there.
 		- Depending on how expansive it is, might need a lot of side-tracks (like valeren and the elder perks of vicissitude) instead of one line of progressively stronger perks.
