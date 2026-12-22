@@ -76,5 +76,67 @@ Reclaiming the inheritance (better name needed):
 			- Chance of starting with a noble art, higher chance at lower generation?
 			- If you have advanced mytherceria, or maybe the "Steal the mind" perk from it, you may rip the knowledge of an art from an imprisoned fae.
 				- Inanimae arts, "slivers", should also require advanced protean to signify that the vampire is a master of changing their form just because I think that would be a fun tidbit
-
+		- This should not be overly communicated to the player. Should be a special interaction like diablerising your P'o. If a player is 3rd gen and stumbles into this objective and goes "Woah", I'm happy.
+		- Slightly conflicting with the literal last thing I wrote, might be nice to have it be possible to retroactively convert yourselves into a clan like the Tremere did. How this can be done without spoiling the fact you can do it at all idk, maybe making the requirements to do it also align with the requirements to show the decision in the first place?
+		- Clan will not be tied to the Camarilla stuff yet most likely since it's potentially a lot of work.
+- Naming tidbits:
+	- The "syd" bit in Kiasyd is probably from síd (note the funny i I had to copy from https://en.wikipedia.org/wiki/Aos_S%C3%AD)
+	- I probably want to be aiming vaguely in the direction of celtic folklore for naming the discipline and the bloodline. Could let user name the bloodline but given this has a clearer goal than the Caitiff's equivalent probably wont.
+	- Useful stuff
+		- Geis (also Geas like Fate or Code Geass or whatever), basically a magical contract / taboo or whatever. If we make oathbreaking a clan curse this could be a good foundation for a name:
+			- Geisíd? Bit of a flip on Kiasyd. Geis as in the literal curse they have where breaking oaths sucks, but also as in the curse of vampirisim so Cursed (magically contracted) Fae.
+- Discipline:
+	- Fae should have a -50 or more opinion modifier to it I reckon. Mytherceria is all mystery and spooky, this is "I ripped the knowledge out of your brains via our existing adaptation of your skills, here is my twisted mockery of it". Maybe to emphasise it, the act of even learning it (event flavour text) should require draining a Fae completely. Some sources state Fae blood causes hallucination so it'll be like going "soul searching" by doing ayahuasca with a hippy except instead of a hippy it's spooky pale skinned freak and instead of killing your ego you're inflating it.
+	- NAME???????
+		- Obviously vaguely latin greek adjacent since most disciplines tend to be
+		- My only thoughts are to stray away from the word Myth as part of it since this is an inherently violent ripping of power. Plus it's fundamentally distasteful for a stagnant creature to lay claim to something of the Fae, to whom the banal is their enemy.
+	- Give it a gamerule to decide its status because this is a lot of work to put into a feature that only maeghar could grant access to and won't be some secret interaction.
+		- Unlocked at start
+		- Discoverable (Maeghar or Kiasyd who meet some decision requirements may invent it by tbd requirements similar to visceratika)
+		- Discoverable Automatically (Same as above, but the highest ranked / highest prestige Maeghar or Kiasyd discovers it eventually)
+		- Default (the way I intended, part of a reward for creating the new bloodline/clan)
+	- Split into 5 branches because a whole lifestyle with like 6 or 7 perks would look really lonely. I have tried to tie powers to things I could find mention of lore wise. this is ideas not final, just like everything in this document.
+		- Spring. For fertility, health and such.
+			- Better inherited traits on blessed courtiers
+			- Travel speed and safety
+			- Scheme defence
+			- Grant prosperity gain to realm
+			- Plague resistance
+			- Elder:
+				- Weather manipulation? I find weather manipulation kinda lame normally but it does fit.
+				- Fate manipulation? Could rip some stuff from kuei jin
+		- Summer. For commanding the army and the court.
+			- Grant commander traits and xp
+			- Grant better combat rolls
+			- Less prison escapes and improved redoubled guards scheme defence
+			- Grant adventure inspiration (this one is lame so might be low tier or bundled with something else)
+			- Make artifacts unbreakable
+			- Increased tyranny loss
+			- Elder:
+				- Instakill/insta imprison oath breakers by trapping them in amber. Instakill probably isn't too imbalanced given there's existing instakill powers.
+				- Sunlight powers, maybe even access to some fae duel moves. I believe there's some limited combo disciplines that allow uses of sunlight so that's my rationale for letting a vampire use their biggest weakness
+		- Autumn. For mystery and stuff
+			- Flat intrigue boosts (or scheme potential boosts?)
+			- Forgetting bad memories (stress loss and losing negative mental/stress traits)
+			- Increased heist journey planning speed, reduced starting suspicion
+			- Wipe hooks against you
+			- Trick fae buildings (let you use fae special buildings)
+			- Might need more to fill in here
+			- Elder:
+				- Wipe strong hooks against you
+				- Trick fae buildings even harder / pretend so hard you do a really good job (use fae buildings that require specific kinds of fae)
+		- Winter. For being a real evil bad bogeyman troll fella.
+			- Increased natural dread and dread gain.
+			- Blight a ruler's crops (reduce the amount of mortal rabble they can muster)
+			- Shield the mind (improved mental defences)
+			- Generate stress in a ruler
+			- Reduce prowess of enemy knights (maybe also give them stress too)
+			- Summon hellhounds
+			- Elder:
+				- Force a stress event on a ruler? Normally after the initial event and catharsis they get an X year gap until the next stress event if still stressed so maybe we can just literally force one onto them, potentially giving you a button to make enemy rulers go insane and abdicate.
+				- Uhhhhhhh
+		- Solstice. For the powers that don't fit anywhere specific.
+			- Naming. There's loads of true name related mechanics in the game already for mummies, demons, and probably others so we can just take several perks from them.
+			- Creating fae gold. Basically a loan, get gold but it gets paid back automatically in 10 years.
+			
 more to come hopefully
