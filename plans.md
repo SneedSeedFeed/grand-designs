@@ -138,5 +138,7 @@ Reclaiming the inheritance (better name needed):
 		- Solstice. For the powers that don't fit anywhere specific.
 			- Naming. There's loads of true name related mechanics in the game already for mummies, demons, and probably others so we can just take several perks from them.
 			- Creating fae gold. Basically a loan, get gold but it gets paid back automatically in 10 years.
+		- Crossover, maybe called Equinox but the name doesn't fit well. A select few powers that require use of multiple parts of the discipline.
+			- Winter + Spring: Drain a county's prosperity level and move it into yours
 			
 more to come hopefully
