@@ -121,10 +121,11 @@ Reclaiming the inheritance (better name needed):
 			- Increased heist journey planning speed, reduced starting suspicion
 			- Wipe hooks against you
 			- Trick fae buildings (let you use fae special buildings)
-			- Might need more to fill in here
+			- Discover secrets
 			- Elder:
 				- Wipe strong hooks against you
-				- Trick fae buildings even harder / pretend so hard you do a really good job (use fae buildings that require specific kinds of fae)
+				- Trick fae buildings even harder / pretend so hard you do a really good job (use fae buildings that require specific kinds of fae) Maybe not enough for an entire perk on its own so fold it into the above?
+				- Steal an artifact outright, big cooldown and cost however
 		- Winter. For being a real evil bad bogeyman troll fella.
 			- Increased natural dread and dread gain.
 			- Blight a ruler's crops (reduce the amount of mortal rabble they can muster)
