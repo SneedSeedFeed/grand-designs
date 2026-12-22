@@ -89,7 +89,7 @@ Reclaiming the inheritance (better name needed):
 	- Fae should have a -50 or more opinion modifier to it I reckon. Mytherceria is all mystery and spooky, this is "I ripped the knowledge out of your brains via our existing adaptation of your skills, here is my twisted mockery of it". Maybe to emphasise it, the act of even learning it (event flavour text) should require draining a Fae completely. Some sources state Fae blood causes hallucination so it'll be like going "soul searching" by doing ayahuasca with a hippy except instead of a hippy it's spooky pale skinned freak and instead of killing your ego you're inflating it.
 	- NAME???????
 		- Obviously vaguely latin greek adjacent since most disciplines tend to be
-		- My only thoughts are to stray away from the word Myth as part of it since this is an inherently violent ripping of power. Plus it's fundamentally distasteful for a stagnant creature to lay claim to something of the Fae, to whom the banal is their enemy.
+		- My only thoughts are to stray away from the word Myth as part of it since this is an inherently violent ripping of power.
 	- Give it a gamerule to decide its status because this is a lot of work to put into a feature that only maeghar could grant access to and won't be some secret interaction.
 		- Unlocked at start
 		- Discoverable (Maeghar or Kiasyd who meet some decision requirements may invent it by tbd requirements similar to visceratika)
