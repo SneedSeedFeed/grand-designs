@@ -131,7 +131,7 @@ Reclaiming the inheritance (better name needed):
 			- Shield the mind (improved mental defences)
 			- Generate stress in a ruler
 			- Reduce prowess of enemy knights (maybe also give them stress too)
-			- Summon hellhounds
+			- Summon hellhounds (these aren't an existing bygone it turns out)
 			- Elder:
 				- Force a stress event on a ruler? Normally after the initial event and catharsis they get an X year gap until the next stress event if still stressed so maybe we can just literally force one onto them, potentially giving you a button to make enemy rulers go insane and abdicate.
 				- Uhhhhhhh
