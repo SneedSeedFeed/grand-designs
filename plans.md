@@ -125,7 +125,7 @@ Reclaiming the inheritance (better name needed):
 			- Elder:
 				- Wipe strong hooks against you
 				- Trick fae buildings even harder / pretend so hard you do a really good job (use fae buildings that require specific kinds of fae) Maybe not enough for an entire perk on its own so fold it into the above?
-				- Steal an artifact outright, big cooldown and cost however
+				- Steal an artifact outright, big cooldown and cost however. Maybe 4 blood and once per decade?
 		- Winter. For being a real evil bad bogeyman troll fella.
 			- Increased natural dread and dread gain.
 			- Blight a ruler's crops (reduce the amount of mortal rabble they can muster)
