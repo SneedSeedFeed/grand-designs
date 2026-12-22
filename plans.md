@@ -48,6 +48,8 @@ Wraithin' it up (come up with a cool name later):
 		- Initially they try the easy way, turning some jealous kindred against you in exchange for some boons from beyond the shroud. This results in an intrigue duel, where you can pay prestige for an easier roll (signifying you paying some of the assailants off with favours of your own)
 		- Then they stir up a local militia to defile the haunt. They're just petty mortals so you could: whip up some mortal rabble of your own (martial check), pay them to screw off, or (lightly) breach the masquerade to turn them back.
 		- Finally they decide to cut out the middle man and just go right for you. Prowess duel, maybe even directly via the duel system. If going with the duel mechanic: check wraiths have combat moves and make sure our foe has them, else I can rely on the risen disciplines they can have.
+	- Finally, your opps are dead and you can put your big old fetter to use. You summon your wraith, bind it in your body as originally planned, hey presto you have a wraith on an incredibly short leash. That short leash allows you to start dipping into wraith lifestyles.
+		- In code terms: you get a modifier similar to the Yama King one (for example) that grants lifestyle access. That might be strong enough on its own so I'd be wary of tying more stats out of balance, but for flavour you get +10 natural dead since you're a dead person containing another spooky dead person.
 
 Reclaiming the inheritance (better name needed):
 - Synopsis: You're a maeghar, which means you suck. No clan, no bloodline, you are basically just a fae genetic caitiff. If the caitiff get to form a bloodline as a decision in PoD, why not maeghar?
