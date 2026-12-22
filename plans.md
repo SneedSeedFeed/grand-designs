@@ -87,12 +87,13 @@ Reclaiming the inheritance (better name needed):
 			- Geisíd? Bit of a flip on Kiasyd. Geis as in the literal curse they have where breaking oaths sucks, but also as in the curse of vampirisim so Cursed (magically contracted) Fae.
 - Discipline:
 	- Fae should have a -50 or more opinion modifier to it I reckon. Mytherceria is all mystery and spooky, this is "I ripped the knowledge out of your brains via our existing adaptation of your skills, here is my twisted mockery of it". Maybe to emphasise it, the act of even learning it (event flavour text) should require draining a Fae completely. Some sources state Fae blood causes hallucination so it'll be like going "soul searching" by doing ayahuasca with a hippy except instead of a hippy it's spooky pale skinned freak and instead of killing your ego you're inflating it.
-	- NAME???????
+	- Named "Icenia", unless I come up with something better. A friend mentioned a pub named after Queen Boudica, the Queen of Iceni. I felt naming a discipline about reclaiming lost power after a violent revolutionary from the british isles works.
 		- Obviously vaguely latin greek adjacent since most disciplines tend to be
-		- My only thoughts are to stray away from the word Myth as part of it since this is an inherently violent ripping of power.
+		- My only thoughts are to stray away from the word Myth as part of it since this is an inherently violent ripping of power not just things gleamed from it, it has been reclaimed and is here.
 	- Give it a gamerule to decide its status because this is a lot of work to put into a feature that only maeghar could grant access to and won't be some secret interaction.
 		- Unlocked at start
 		- Discoverable (Maeghar or Kiasyd who meet some decision requirements may invent it by tbd requirements similar to visceratika)
+			- Learning should hard require being a Maeghar or Kiasyd. Maeghar require no prerequisites, but Kiasyd must be learning 10 since while they have Fae elements to them they have never actually been a Fae. Maybe with a hidden way to gain access if you drink a lot of fae dry, maybe 5 fae-blooded dead via exsanguination as a secret option that allows you to take the journey?
 		- Discoverable Automatically (Same as above, but the highest ranked / highest prestige Maeghar or Kiasyd discovers it eventually)
 		- Default (the way I intended, part of a reward for creating the new bloodline/clan)
 	- Split into 5 branches because a whole lifestyle with like 6 or 7 perks would look really lonely. I have tried to tie powers to things I could find mention of lore wise. this is ideas not final, just like everything in this document.
