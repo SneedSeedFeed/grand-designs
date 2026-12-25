@@ -76,6 +76,7 @@ Reclaiming the inheritance (better name needed):
 			- If you have Mytherceria's "Steal the mind" perk, you may rip the knowledge of an art from an imprisoned fae to begin learning it.
 				- Inanimae arts, "slivers", should also require advanced protean to signify that the vampire is a master of changing their form just because I think that would be a fun tidbit
 			- Requires glamour leeched from fae
+				- Can only gain glamour when at minimum banality.
 			- Shouldn't overlap with the new discipline. This is limited direct access to fae arts for Elders.
 		- This should not be overly communicated to the player. Should be a special interaction like diablerising your P'o. If a player is 3rd gen and stumbles into this objective and goes "Woah", I'm happy.
 		- Slightly conflicting with the literal last thing I wrote, might be nice to have it be possible to retroactively convert yourselves into a clan like the Tremere did. How this can be done without spoiling the fact you can do it at all idk, maybe making the requirements to do it also align with the requirements to show the decision in the first place?
