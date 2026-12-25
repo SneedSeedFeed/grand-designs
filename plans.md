@@ -72,12 +72,11 @@ Reclaiming the inheritance (better name needed):
 			- Could also be torpor or final death if that's too hard or I'm feeling boring.
 		- Banality will require overriding the fae maintenance to make sure our vamp doesn't suffer too hard. Will use the existing banality trait.
 		- Clan get inherent umbra dreaming access, plus some umbra sense + aptitude (same amount as true fae?) to help make up for their expansive clan curse
-		- Clan get limited access to fae arts.
-			- Start with random realm arts, maybe 2 of them?
-			- Start with random common art
-			- Chance of starting with a noble art, higher chance at lower generation?
-			- If you have advanced mytherceria, or maybe the "Steal the mind" perk from it, you may rip the knowledge of an art from an imprisoned fae.
+		- Clan get limited access to fae arts as they may store glamour in the blood, but cannot produce any.
+			- If you have Mytherceria's "Steal the mind" perk, you may rip the knowledge of an art from an imprisoned fae to begin learning it.
 				- Inanimae arts, "slivers", should also require advanced protean to signify that the vampire is a master of changing their form just because I think that would be a fun tidbit
+			- Requires glamour leeched from fae
+			- Shouldn't overlap with the new discipline. This is limited direct access to fae arts for Elders.
 		- This should not be overly communicated to the player. Should be a special interaction like diablerising your P'o. If a player is 3rd gen and stumbles into this objective and goes "Woah", I'm happy.
 		- Slightly conflicting with the literal last thing I wrote, might be nice to have it be possible to retroactively convert yourselves into a clan like the Tremere did. How this can be done without spoiling the fact you can do it at all idk, maybe making the requirements to do it also align with the requirements to show the decision in the first place?
 		- Clan will not be tied to the Camarilla stuff yet most likely since it's potentially a lot of work.
