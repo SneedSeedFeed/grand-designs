@@ -1,9 +1,6 @@
 ﻿# cost for the research stage
 gd_hunpo_research_piety = 500
 
-# cost for the material gathering stage
-gd_hunpo_gather_piety = 1000
-
 # cost of performing the ritual
 gd_hunpo_ritual_piety = 2000
 gd_hunpo_ritual_gold = 500

@@ -17,17 +17,6 @@ gd_initialise_soul_tracks_effect = {
 	}
 }
 
-# Queues $EVENT$ in $DAYS$ days, unless gd_fast_testing is set on the character in which case DAYS = 1 
-gd_hunpo_queue_event_effect = {
-	if = {
-		limit = { has_character_flag = gd_fast_testing }
-		trigger_event = { id = $EVENT$ days = 1 }
-	}
-	else = {
-		trigger_event = { id = $EVENT$ days = $DAYS$ }
-	}
-}
-
 ### The split
 # Scopes used throughout: scope:gd_hun (the original character), scope:gd_po (the new one).
 
@@ -44,7 +33,6 @@ gd_split_soul_effect = {
 	gd_give_po_claims_effect = yes
 	gd_specialise_hun_effect = yes
 	set_variable = { name = gd_other_half value = scope:gd_po }
-	set_variable = { name = gd_hunpo_stage value = 5 }
 }
 
 # Scope: the original character. Creates the P'o as a clone of the original character.

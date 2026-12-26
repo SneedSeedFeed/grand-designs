@@ -29,12 +29,6 @@
  gd_hunpo_research_decision_confirm: "Let me see"
  gd_hunpo_research_effect_tt: "You will better understand the contours of your soul, and theorise how to split it in two."
 
- gd_hunpo_gather_decision: "PLACEHOLDER gd_hunpo_gather_decision"
- gd_hunpo_gather_decision_desc: "PLACEHOLDER gd_hunpo_gather_decision_desc"
- gd_hunpo_gather_decision_tooltip: "PLACEHOLDER gd_hunpo_gather_decision_tooltip"
- gd_hunpo_gather_decision_confirm: "PLACEHOLDER gd_hunpo_gather_decision_confirm"
- gd_hunpo_gather_effect_tt: "PLACEHOLDER gd_hunpo_gather_effect_tt"
-
  gd_hunpo_ritual_decision: "PLACEHOLDER gd_hunpo_ritual_decision"
  gd_hunpo_ritual_decision_desc: "PLACEHOLDER gd_hunpo_ritual_decision_desc"
  gd_hunpo_ritual_decision_tooltip: "PLACEHOLDER gd_hunpo_ritual_decision_tooltip"
@@ -51,10 +45,6 @@
  gd_hunpo.10.t: "PLACEHOLDER gd_hunpo.10.t"
  gd_hunpo.10.desc: "PLACEHOLDER gd_hunpo.10.desc"
  gd_hunpo.10.a: "PLACEHOLDER gd_hunpo.10.a"
-
- gd_hunpo.20.t: "PLACEHOLDER gd_hunpo.20.t"
- gd_hunpo.20.desc: "PLACEHOLDER gd_hunpo.20.desc"
- gd_hunpo.20.a: "PLACEHOLDER gd_hunpo.20.a"
 
  gd_hunpo.30.t: "PLACEHOLDER gd_hunpo.30.t"
  gd_hunpo.30.desc: "PLACEHOLDER gd_hunpo.30.desc"

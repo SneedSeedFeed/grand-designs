@@ -8,22 +8,7 @@ gd_hunpo.10 = {
 	theme = learning
 	left_portrait = { character = root }
 
-	immediate = { set_variable = { name = gd_hunpo_stage value = 2 } }
-
 	option = { name = gd_hunpo.10.a }
-}
-
-# Materials gathered
-gd_hunpo.20 = {
-	type = character_event
-	title = gd_hunpo.20.t
-	desc = gd_hunpo.20.desc
-	theme = faith
-	left_portrait = { character = root }
-
-	immediate = { set_variable = { name = gd_hunpo_stage value = 4 } }
-
-	option = { name = gd_hunpo.20.a }
 }
 
 # The ritual. Expects scope:gd_sacrifice from the decision.
@@ -103,7 +88,7 @@ gd_hunpo.33 = {
 	immediate = { gd_aim_po_at_kingdom_effect = yes }
 }
 
-# Debug event that grants the trait, resources, a sorcerer and a sacrifice, and cuts both delays to one day.
+# Debug event that grants the trait, resources, a sorcerer and a sacrifice and skips the research requirements.
 gd_hunpo.9000 = {
 	type = character_event
 	orphan = yes

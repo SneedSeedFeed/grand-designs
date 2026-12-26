@@ -1,6 +1,4 @@
-﻿# var:gd_hunpo_stage: unset = not started, 1 = researching, 2 = researched, 3 = gathering power, 4 = ritual ready, 5 = split.
-
-# initial decision to do the research to work out how to split yourself
+﻿# initial decision to do the research to work out how to split yourself
 gd_hunpo_research_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
 	decision_group_type = major
@@ -11,7 +9,7 @@ gd_hunpo_research_decision = {
 
 	is_shown = {
 		gd_hunpo_can_pursue_trigger = yes
-		NOT = { has_variable = gd_hunpo_stage }
+		NOT = { has_character_flag = gd_hunpo_researched }
 	}
 	is_valid = {
 		trigger_if = {
@@ -27,42 +25,8 @@ gd_hunpo_research_decision = {
 		custom_tooltip = gd_hunpo_research_effect_tt
 		hidden_effect = {
 			gd_initialise_soul_tracks_effect = yes
-			set_variable = { name = gd_hunpo_stage value = 1 }
-			gd_hunpo_queue_event_effect = { EVENT = gd_hunpo.10 DAYS = 365 }
-		}
-	}
-	ai_potential = { always = no }
-	ai_will_do = { base = 0 }
-}
-
-# gather the resources to perform the ritual
-gd_hunpo_gather_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
-	decision_group_type = major
-	ai_check_interval = 0
-	desc = gd_hunpo_gather_decision_desc
-	selection_tooltip = gd_hunpo_gather_decision_tooltip
-	confirm_text = gd_hunpo_gather_decision_confirm
-
-	is_shown = {
-		gd_hunpo_can_pursue_trigger = yes
-		has_variable = gd_hunpo_stage
-		var:gd_hunpo_stage = 2
-	}
-	is_valid = {
-		custom_tooltip = {
-			text = gd_hunpo_need_sorcerer_tt
-			gd_hunpo_has_sorcerer_trigger = yes
-		}
-	}
-	is_valid_showing_failures_only = { is_available_adult = yes }
-	cost = { piety = gd_hunpo_gather_piety }
-
-	effect = {
-		custom_tooltip = gd_hunpo_gather_effect_tt
-		hidden_effect = {
-			set_variable = { name = gd_hunpo_stage value = 3 }
-			gd_hunpo_queue_event_effect = { EVENT = gd_hunpo.20 DAYS = 365 }
+			add_character_flag = gd_hunpo_researched
+			trigger_event = gd_hunpo.10
 		}
 	}
 	ai_potential = { always = no }
@@ -98,8 +62,7 @@ gd_hunpo_ritual_decision = {
 
 	is_shown = {
 		gd_hunpo_can_pursue_trigger = yes
-		has_variable = gd_hunpo_stage
-		var:gd_hunpo_stage = 4
+		has_character_flag = gd_hunpo_researched
 	}
 	is_valid = {
 		is_at_war = no
