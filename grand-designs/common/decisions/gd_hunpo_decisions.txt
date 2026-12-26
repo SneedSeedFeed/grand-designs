@@ -14,13 +14,10 @@ gd_hunpo_research_decision = {
 		NOT = { has_variable = gd_hunpo_stage }
 	}
 	is_valid = {
-		custom_tooltip = {
-			text = gd_hunpo_need_sorcerer_tt
-			gd_hunpo_has_sorcerer_trigger = yes
-		}
-		custom_tooltip = {
-			text = gd_hunpo_need_book_tt
-			gd_hunpo_has_book_trigger = yes
+		trigger_if = {
+			limit = { NOT = { has_character_flag = gd_fast_testing } }
+			gd_hunpo_can_perceive_soul_trigger = yes
+			gd_hunpo_can_theorise_split_trigger = yes
 		}
 	}
 	is_valid_showing_failures_only = { is_available_adult = yes }

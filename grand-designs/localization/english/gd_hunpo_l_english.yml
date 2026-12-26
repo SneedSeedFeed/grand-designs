@@ -23,11 +23,11 @@
  death_gd_hunpo_sacrifice: "PLACEHOLDER death_gd_hunpo_sacrifice"
  death_gd_hunpo_sacrifice_killer: "PLACEHOLDER death_gd_hunpo_sacrifice_killer"
 
- gd_hunpo_research_decision: "PLACEHOLDER gd_hunpo_research_decision"
- gd_hunpo_research_decision_desc: "PLACEHOLDER gd_hunpo_research_decision_desc"
- gd_hunpo_research_decision_tooltip: "PLACEHOLDER gd_hunpo_research_decision_tooltip"
- gd_hunpo_research_decision_confirm: "PLACEHOLDER gd_hunpo_research_decision_confirm"
- gd_hunpo_research_effect_tt: "PLACEHOLDER gd_hunpo_research_effect_tt"
+ gd_hunpo_research_decision: "Discern the Soul's Boundary"
+ gd_hunpo_research_decision_desc: "The [Glossary('Kuei Jin','game_concept_kuei_jin_desc')] speak of a soul with two halves. The lower animalistic side, the P'o, sounds remarkably similar to our [Glossary('Beast','game_concept_beast_desc')]. Perhaps by wrenching this half from me, I may finally be free of its call."
+ gd_hunpo_research_decision_tooltip: "Peace at last?"
+ gd_hunpo_research_decision_confirm: "Let me see"
+ gd_hunpo_research_effect_tt: "You will better understand the contours of your soul, and theorise how to split it in two."
 
  gd_hunpo_gather_decision: "PLACEHOLDER gd_hunpo_gather_decision"
  gd_hunpo_gather_decision_desc: "PLACEHOLDER gd_hunpo_gather_decision_desc"
@@ -41,8 +41,8 @@
  gd_hunpo_ritual_decision_confirm: "PLACEHOLDER gd_hunpo_ritual_decision_confirm"
  gd_hunpo_ritual_effect_tt: "PLACEHOLDER gd_hunpo_ritual_effect_tt"
 
+ gd_hunpo_need_dharma_tt: "[Glossary('Dharma','podgloss.dharma')] is of level 6 or higher"
  gd_hunpo_need_sorcerer_tt: "PLACEHOLDER gd_hunpo_need_sorcerer_tt"
- gd_hunpo_need_book_tt: "PLACEHOLDER gd_hunpo_need_book_tt"
  gd_hunpo_need_sacrifice_tt: "PLACEHOLDER gd_hunpo_need_sacrifice_tt"
 
  gd_hunpo_stay_hun_tt: "PLACEHOLDER gd_hunpo_stay_hun_tt"
@@ -80,6 +80,6 @@
 
  gd_po_counterpart: "PLACEHOLDER gd_po_counterpart"
  gd_po_counterpart_desc: "PLACEHOLDER gd_po_counterpart_desc"
- 
+
  gd_this_is_you_hun_po: "PLACEHOLDER gd_this_is_you_hun_po"
  gd_this_is_you_default: "[ROOT.Char.Custom('ThisIsYou')]"

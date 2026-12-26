@@ -31,11 +31,30 @@ gd_hunpo_has_sorcerer_trigger = {
 	}
 }
 
-# checks if the player owns any book or the flag for fast testing until I come up with a list of research materials
-gd_hunpo_has_book_trigger = {
+# can the character see, understand or feel their own soul
+gd_hunpo_can_perceive_soul_trigger = {
 	OR = {
-		any_character_artifact = { artifact_type = book }
-		has_character_flag = gd_fast_testing
+		has_trait = auspexadvanced
+		has_trait = valerenadvanced
+		custom_tooltip = {
+			text = gd_hunpo_need_dharma_tt
+			has_trait_rank = {
+				trait = dharma
+				rank >= 6
+			}
+		}
+		has_perk = soul_arts_perfect_eye_of_heaven_perk
+	}
+}
+
+gd_hunpo_can_theorise_split_trigger = {
+	OR = {
+		learning >= 25
+		has_trait = erudite
+		has_trait = theologian
+		POD_character_owns_linked_artifact = { LINK = baizetu_link }
+		has_trait = necromancyadvanced
+		has_trait = bloodsorceryadvanced
 	}
 }
 
