@@ -149,5 +149,8 @@ Reclaiming the inheritance (better name needed):
 
 Diablerie
 - While going through the hun and p'o stuff I have discovered that AI cannot diablerise. I want to see some AI doing diablerie but how deep I want this to go I don't know.
+- After a murder scheme by the AI starts, weigh their faith and personality against the cost of diablerie and if appropriate cancel the scheme and switch to diablerie.
+- How many events would have to change IDK yet.
+- Maybe also add to the 5 yearly pulse that relevant ambitious vampires near the player will target them if they have power worth taking, mostly just to give gen 3s something to watch out for.
 			
 more to come hopefully
