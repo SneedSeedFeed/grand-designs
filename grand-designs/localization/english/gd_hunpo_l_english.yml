@@ -17,53 +17,69 @@
 
  gd_po_antagonist_modifier: "PLACEHOLDER gd_po_antagonist_modifier"
  gd_po_antagonist_modifier_desc: "PLACEHOLDER gd_po_antagonist_modifier_desc"
+
  gd_other_half_opinion: "PLACEHOLDER gd_other_half_opinion"
+
  death_gd_hunpo_sacrifice: "PLACEHOLDER death_gd_hunpo_sacrifice"
  death_gd_hunpo_sacrifice_killer: "PLACEHOLDER death_gd_hunpo_sacrifice_killer"
+
  gd_hunpo_research_decision: "PLACEHOLDER gd_hunpo_research_decision"
  gd_hunpo_research_decision_desc: "PLACEHOLDER gd_hunpo_research_decision_desc"
  gd_hunpo_research_decision_tooltip: "PLACEHOLDER gd_hunpo_research_decision_tooltip"
  gd_hunpo_research_decision_confirm: "PLACEHOLDER gd_hunpo_research_decision_confirm"
  gd_hunpo_research_effect_tt: "PLACEHOLDER gd_hunpo_research_effect_tt"
+
  gd_hunpo_gather_decision: "PLACEHOLDER gd_hunpo_gather_decision"
  gd_hunpo_gather_decision_desc: "PLACEHOLDER gd_hunpo_gather_decision_desc"
  gd_hunpo_gather_decision_tooltip: "PLACEHOLDER gd_hunpo_gather_decision_tooltip"
  gd_hunpo_gather_decision_confirm: "PLACEHOLDER gd_hunpo_gather_decision_confirm"
  gd_hunpo_gather_effect_tt: "PLACEHOLDER gd_hunpo_gather_effect_tt"
+
  gd_hunpo_ritual_decision: "PLACEHOLDER gd_hunpo_ritual_decision"
  gd_hunpo_ritual_decision_desc: "PLACEHOLDER gd_hunpo_ritual_decision_desc"
  gd_hunpo_ritual_decision_tooltip: "PLACEHOLDER gd_hunpo_ritual_decision_tooltip"
  gd_hunpo_ritual_decision_confirm: "PLACEHOLDER gd_hunpo_ritual_decision_confirm"
  gd_hunpo_ritual_effect_tt: "PLACEHOLDER gd_hunpo_ritual_effect_tt"
+
  gd_hunpo_need_sorcerer_tt: "PLACEHOLDER gd_hunpo_need_sorcerer_tt"
  gd_hunpo_need_book_tt: "PLACEHOLDER gd_hunpo_need_book_tt"
  gd_hunpo_need_sacrifice_tt: "PLACEHOLDER gd_hunpo_need_sacrifice_tt"
+
  gd_hunpo_stay_hun_tt: "PLACEHOLDER gd_hunpo_stay_hun_tt"
  gd_hunpo_play_po_tt: "PLACEHOLDER gd_hunpo_play_po_tt"
+ 
  gd_hunpo.10.t: "PLACEHOLDER gd_hunpo.10.t"
  gd_hunpo.10.desc: "PLACEHOLDER gd_hunpo.10.desc"
  gd_hunpo.10.a: "PLACEHOLDER gd_hunpo.10.a"
+
  gd_hunpo.20.t: "PLACEHOLDER gd_hunpo.20.t"
  gd_hunpo.20.desc: "PLACEHOLDER gd_hunpo.20.desc"
  gd_hunpo.20.a: "PLACEHOLDER gd_hunpo.20.a"
+
  gd_hunpo.30.t: "PLACEHOLDER gd_hunpo.30.t"
  gd_hunpo.30.desc: "PLACEHOLDER gd_hunpo.30.desc"
  gd_hunpo.30.a: "PLACEHOLDER gd_hunpo.30.a"
+
  gd_hunpo.31.t: "PLACEHOLDER gd_hunpo.31.t"
  gd_hunpo.31.desc: "PLACEHOLDER gd_hunpo.31.desc"
  gd_hunpo.31.lasombra: "PLACEHOLDER gd_hunpo.31.lasombra"
  gd_hunpo.31.choice: "PLACEHOLDER gd_hunpo.31.choice"
  gd_hunpo.31.hun: "PLACEHOLDER gd_hunpo.31.hun"
  gd_hunpo.31.po: "PLACEHOLDER gd_hunpo.31.po"
+
  gd_hunpo.9000.t: "PLACEHOLDER gd_hunpo.9000.t"
  gd_hunpo.9000.desc: "PLACEHOLDER gd_hunpo.9000.desc"
  gd_hunpo.9000.a: "PLACEHOLDER gd_hunpo.9000.a"
  gd_hunpo.9000.b: "PLACEHOLDER gd_hunpo.9000.b"
+
  nemesis_gd_split_soul: "PLACEHOLDER nemesis_gd_split_soul"
  nemesis_gd_split_soul_corresponding: "PLACEHOLDER nemesis_gd_split_soul_corresponding"
+
  gd_hun_counterpart: "PLACEHOLDER gd_hun_counterpart"
  gd_hun_counterpart_desc: "PLACEHOLDER gd_hun_counterpart_desc"
+
  gd_po_counterpart: "PLACEHOLDER gd_po_counterpart"
  gd_po_counterpart_desc: "PLACEHOLDER gd_po_counterpart_desc"
+ 
  gd_this_is_you_hun_po: "PLACEHOLDER gd_this_is_you_hun_po"
  gd_this_is_you_default: "[ROOT.Char.Custom('ThisIsYou')]"
