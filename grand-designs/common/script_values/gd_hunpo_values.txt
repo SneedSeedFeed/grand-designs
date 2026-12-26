@@ -2,8 +2,8 @@
 gd_hunpo_research_piety = 500
 
 # cost of performing the ritual
-gd_hunpo_ritual_piety = 2000
-gd_hunpo_ritual_gold = 500
+gd_hunpo_ritual_piety = 5000 # sway in scholarly circles or something
+gd_hunpo_ritual_gold = 2000 # cost of a very fancy ritual cup or something
 
 # initial boost for npc po
 gd_po_starting_gold = 3000 # npc p'o starts with MaA AND a domicile, this gold basically just serves to have a war chest for a while for mercs and upkeep as necessary
