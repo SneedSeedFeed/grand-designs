@@ -146,5 +146,8 @@ Reclaiming the inheritance (better name needed):
 			- Creating fae gold. Basically a loan, get gold but it gets paid back automatically in 10 years.
 		- Crossover, maybe called Equinox but the name doesn't fit well. A select few powers that require use of multiple parts of the discipline.
 			- Winter + Spring: Drain a county's prosperity level and move it into yours
+
+Diablerie
+- While going through the hun and p'o stuff I have discovered that AI cannot diablerise. I want to see some AI doing diablerie but how deep I want this to go I don't know.
 			
 more to come hopefully
