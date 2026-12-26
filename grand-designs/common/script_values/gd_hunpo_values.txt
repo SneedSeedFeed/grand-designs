@@ -1,0 +1,42 @@
+﻿# cost for the research stage
+gd_hunpo_research_piety = 500
+
+# cost for the material gathering stage
+gd_hunpo_gather_piety = 1000
+
+# cost of performing the ritual
+gd_hunpo_ritual_piety = 2000
+gd_hunpo_ritual_gold = 500
+
+# initial boost for npc po
+gd_po_starting_gold = 3000 # npc p'o starts with MaA AND a domicile, this gold basically just serves to have a war chest for a while for mercs and upkeep as necessary
+gd_po_starting_prestige = 1000 # wars cost prestige, but the p'o should be able to print prestige and piety as required so boost is moderate
+
+# fame levels story_adventurer_ai asks for before an adventurer looks for land
+gd_po_required_fame_level = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_trait = ambitious
+				has_trait = arrogant
+				has_trait = greedy
+			}
+		}
+		add = 3
+	}
+	else_if = {
+		limit = { ai_has_warlike_personality = yes }
+		add = 4
+	}
+	else = { add = 5 }
+}
+
+# number of personality traits held by a character
+gd_personality_trait_count = {
+	value = 0
+	every_character_trait = {
+		limit = { has_trait_category = personality }
+		add = 1
+	}
+}

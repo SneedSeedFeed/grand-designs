@@ -1,0 +1,6 @@
+﻿# makes sure the P'o hates the Hun.
+gd_other_half_opinion = {
+	opinion = -1000 # if a player has found a way to get +1000 opinion to counter this then they've earnt it
+	years = 10000
+	decaying = no
+}

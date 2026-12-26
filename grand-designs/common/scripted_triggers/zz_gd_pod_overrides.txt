@@ -1,0 +1,19 @@
+﻿# OVERRIDES of (common/scripted_triggers/POD_golconda_triggers.txt)
+
+POD_is_hungerless_trigger = {
+	OR = {
+		has_trait = golconda
+		has_trait = gd_hundred_clouds # Grand Designs
+	}
+	POD_splat_has_hunger_exclusively = yes
+}
+
+POD_has_infinite_blood_trigger = {
+	OR = {
+		POD_is_hungerless_trigger = yes
+		has_trait = gd_unbound_beast # Grand Designs
+		any_character_artifact = { has_variable = blood_horn }
+		POD_can_use_gkboons_forgiveness_of_uriel_perk = yes
+	}
+	POD_splat_has_hunger_exclusively = yes
+}

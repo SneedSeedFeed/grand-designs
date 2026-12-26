@@ -1,0 +1,41 @@
+﻿# Hun equivalent of golconda
+gd_hundred_clouds = {
+	flag = vamp_trait
+	shown_in_ruler_designer = no
+	opposites = {
+		golconda
+		golconda_seeker
+		azhi_dahaka
+		azhi_dahaka_scholar
+		gd_unbound_beast
+	}
+
+	stress_gain_mult = -0.15
+
+	flag = elder_perk_flag
+	flag = hungerless_flag
+	flag = immune_to_frenzy_flag
+	flag = perks_for_piety_flag
+	flag = humanity_feast_flag
+
+	icon = golconda.dds
+}
+
+# P'o equivalent to golconda
+gd_unbound_beast = {
+	flag = vamp_trait
+	shown_in_ruler_designer = no
+	opposites = {
+		golconda
+		golconda_seeker
+		azhi_dahaka
+		azhi_dahaka_scholar
+		gd_hundred_clouds
+	}
+
+	flag = elder_perk_flag
+	flag = free_vampire_shapeshifts_flag
+	flag = immune_to_frenzy_flag
+
+	icon = wight.dds
+}

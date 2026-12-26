@@ -1,0 +1,902 @@
+﻿# Character scope. Puts a hun_and_po owner that hasn't undergone splitting at 100/100. Safe to repeat.
+gd_initialise_soul_tracks_effect = {
+	if = {
+		limit = {
+			has_trait = hun_and_po
+			NOR = {
+				has_character_flag = gd_hun_half
+				has_character_flag = gd_po_half
+			}
+			OR = {
+				has_trait_xp = { trait = hun_and_po track = gd_hun value < 100 }
+				has_trait_xp = { trait = hun_and_po track = gd_po value < 100 }
+			}
+		}
+		add_trait_xp = { trait = hun_and_po track = gd_hun value = 100 }
+		add_trait_xp = { trait = hun_and_po track = gd_po value = 100 }
+	}
+}
+
+# Queues $EVENT$ in $DAYS$ days, unless gd_fast_testing is set on the character in which case DAYS = 1 
+gd_hunpo_queue_event_effect = {
+	if = {
+		limit = { has_character_flag = gd_fast_testing }
+		trigger_event = { id = $EVENT$ days = 1 }
+	}
+	else = {
+		trigger_event = { id = $EVENT$ days = $DAYS$ }
+	}
+}
+
+### The split
+# Scopes used throughout: scope:gd_hun (the original character), scope:gd_po (the new one).
+
+# Scope: the original character to split. Splits the Hun and the P'o into separate characters.
+# This effect does too much to list in a comment so if you need to know, read it, it'll be more succint and informative than any comment.
+gd_split_soul_effect = {
+	save_scope_as = gd_hun
+	gd_initialise_soul_tracks_effect = yes
+	gd_create_po_effect = yes
+	gd_store_personality_effect = yes
+	gd_divide_personality_effect = yes
+	gd_divide_faith_effect = yes
+	gd_move_crimes_effect = yes
+	gd_give_po_claims_effect = yes
+	gd_specialise_hun_effect = yes
+	set_variable = { name = gd_other_half value = scope:gd_po }
+	set_variable = { name = gd_hunpo_stage value = 5 }
+}
+
+# Scope: the original character. Creates the P'o as a clone of the original character.
+gd_create_po_effect = {
+	save_scope_as = cloned_character # name expected by PoD's cloning effects
+	create_character = {
+		save_scope_as = gd_po
+		age = scope:cloned_character.age
+		faith = scope:cloned_character.faith
+		culture = scope:cloned_character.culture
+		gender = scope:cloned_character
+		dynasty = scope:cloned_character.dynasty
+		location = scope:cloned_character.location
+		random_traits = no
+	}
+	hidden_effect_new_object = {
+		scope:gd_po = {
+			# add flag before we copy_traits, so our on_trait_gained ignores the addition of hun_and_po
+			add_character_flag = gd_po_half
+
+			POD_copy_base_skills_effect = { CLONED_CHAR = scope:cloned_character CLONE = scope:gd_po }
+			copy_traits = scope:cloned_character
+			POD_clear_invalid_clone_traits = yes
+			POD_copy_trait_xp_for_clone_effect = yes
+			POD_copy_sexuality_effect = { ORIGIN = scope:cloned_character }
+			change_first_name = { template_character = scope:cloned_character }
+			POD_copy_physical_appearance_effect = yes
+			gd_copy_power_effect = yes
+			gd_specialise_po_effect = yes
+
+			set_variable = { name = gd_other_half value = scope:gd_hun }
+			set_house = scope:cloned_character.house
+			create_cadet_branch = {}
+			# flag:conquest or flag:exile make the camp march out of the realm, undoing gd_send_po_far_away_effect
+			create_landless_adventurer_title_effect = { REASON = flag:wanderer FLAVOR_CHAR = scope:gd_hun }
+
+			set_relation_gd_hun_counterpart = scope:gd_hun
+			set_relation_nemesis = { target = scope:gd_hun reason = nemesis_gd_split_soul }
+			add_opinion = { target = scope:gd_hun modifier = gd_other_half_opinion }
+		}
+	}
+}
+
+# Scope: the P'o. Reads scope:cloned_character.
+# Copies the cloned character's lifestyles, powers and prestige across to the P'o. This includes lifestyle access and a number of powerful modifiers such as young third and yama king. 
+gd_copy_power_effect = {
+	POD_copy_vampire_modifiers_effect = yes
+
+	add_prestige_level = {
+		value = scope:cloned_character.prestige_level
+		subtract = prestige_level
+	}
+
+	# every *_access flag PoD checks
+	POD_copy_flag_to_clone = { FLAG = vamp_discipline_access }
+	POD_copy_flag_to_clone = { FLAG = kj_arts_access }
+	POD_copy_flag_to_clone = { FLAG = demon_lores_access }
+	POD_copy_flag_to_clone = { FLAG = fae_arts_access }
+	POD_copy_flag_to_clone = { FLAG = arcanoi_access }
+	POD_copy_flag_to_clone = { FLAG = planetary_gifts_access }
+	POD_copy_flag_to_clone = { FLAG = qiao_access }
+	POD_copy_flag_to_clone = { FLAG = hekau_access }
+	POD_copy_flag_to_clone = { FLAG = tan_access }
+
+	# a selection of strong modifiers we want to ensure get carried over
+	POD_copy_modifier_to_clone = { MODIFIER = yama_king_modifier }
+	POD_copy_modifier_to_clone = { MODIFIER = higher_shih_modifier }
+	POD_copy_modifier_to_clone = { MODIFIER = antediluvian_dominor_modifier }
+	POD_copy_modifier_to_clone = { MODIFIER = godly_knowledge_modifier }
+	POD_copy_modifier_to_clone = { MODIFIER = young_third_modifier }
+
+	POD_copy_vanilla_lifestyle_perks_effect = yes
+	POD_copy_supernatural_lifestyle_perks_effect = yes
+}
+
+# Scope: the original character. Stores the whole personality on both halves under `gd_original_personality` for use in reunion.
+gd_store_personality_effect = {
+	every_character_trait = {
+		limit = { has_trait_category = personality }
+		add_to_list = gd_personality_traits
+	}
+	every_in_list = {
+		list = gd_personality_traits
+		save_scope_as = gd_personality_trait
+		scope:gd_hun = {
+			add_to_variable_list = { name = gd_original_personality target = scope:gd_personality_trait }
+		}
+		scope:gd_po = {
+			add_to_variable_list = { name = gd_original_personality target = scope:gd_personality_trait }
+		}
+	}
+	POD_clear_list = { LIST = gd_personality_traits }
+}
+
+# Scope: the original character. Swaps and drops traits to create each side's personality 
+gd_divide_personality_effect = {
+	gd_hun_personality_effect = yes
+	scope:gd_po ?= { gd_po_personality_effect = yes }
+
+	# impulsive coping traits
+	remove_trait = drunkard
+	remove_trait = hashishiyah
+	remove_trait = irritable
+	remove_trait = profligate
+	remove_trait = rakish
+	remove_trait = flagellant
+	scope:gd_po = {
+		remove_trait = contrite
+		remove_trait = improvident
+	}
+}
+
+# swaps personality traits for the hun, removing traits that would be considered impulsive and/or better aligned with the P'o.
+# Ensures number of traits does not exceed 4 or go under 3
+gd_hun_personality_effect = {
+	gd_swap_trait_effect = { FROM = lustful		TO = chaste }
+	gd_swap_trait_effect = { FROM = gluttonous	TO = temperate }
+	gd_swap_trait_effect = { FROM = greedy		TO = generous }
+	gd_swap_trait_effect = { FROM = lazy		TO = diligent }
+	gd_swap_trait_effect = { FROM = wrathful	TO = calm }
+	gd_swap_trait_effect = { FROM = impatient	TO = patient }
+	gd_swap_trait_effect = { FROM = arrogant	TO = humble }
+	gd_swap_trait_effect = { FROM = deceitful	TO = honest }
+	gd_swap_trait_effect = { FROM = arbitrary	TO = just }
+	gd_swap_trait_effect = { FROM = vengeful	TO = forgiving }
+	gd_swap_trait_effect = { FROM = callous		TO = compassionate }
+	gd_swap_trait_effect = { FROM = sadistic	TO = compassionate }
+
+	remove_trait = ambitious
+	remove_trait = paranoid
+	remove_trait = fickle
+	remove_trait = stubborn
+
+	# ensures personality trait limit
+	gd_trim_personality_effect = yes
+	while = {
+		limit = { gd_personality_trait_count < 3 }
+		random_list = {
+			10 = { trigger = { gd_can_gain_trait_trigger = { TRAIT = calm } } add_trait = calm }
+			10 = { trigger = { gd_can_gain_trait_trigger = { TRAIT = just } } add_trait = just }
+			10 = { trigger = { gd_can_gain_trait_trigger = { TRAIT = honest } } add_trait = honest }
+			10 = { trigger = { gd_can_gain_trait_trigger = { TRAIT = diligent } } add_trait = diligent }
+			10 = { trigger = { gd_can_gain_trait_trigger = { TRAIT = temperate } } add_trait = temperate }
+			10 = { trigger = { gd_can_gain_trait_trigger = { TRAIT = patient } } add_trait = patient }
+		}
+	}
+}
+
+# gd_hun_personality_effect except for the p'o
+gd_po_personality_effect = {
+	gd_swap_trait_effect = { FROM = chaste			TO = lustful }
+	gd_swap_trait_effect = { FROM = temperate		TO = gluttonous }
+	gd_swap_trait_effect = { FROM = generous		TO = greedy }
+	gd_swap_trait_effect = { FROM = lazy			TO = diligent }
+	gd_swap_trait_effect = { FROM = calm			TO = wrathful }
+	gd_swap_trait_effect = { FROM = patient			TO = impatient }
+	gd_swap_trait_effect = { FROM = humble			TO = arrogant }
+	gd_swap_trait_effect = { FROM = honest			TO = deceitful }
+	gd_swap_trait_effect = { FROM = content			TO = ambitious }
+	gd_swap_trait_effect = { FROM = just			TO = arbitrary }
+	gd_swap_trait_effect = { FROM = trusting		TO = paranoid }
+	gd_swap_trait_effect = { FROM = forgiving		TO = vengeful }
+	gd_swap_trait_effect = { FROM = stubborn		TO = fickle }
+	gd_swap_trait_effect = { FROM = compassionate	TO = callous }
+
+	# primarily here due to the fact that it would conflict with the NPC P'o's territory taking
+	remove_trait = craven
+
+	gd_trim_personality_effect = yes
+	while = {
+		limit = { gd_personality_trait_count < 3 }
+		random_list = {
+			10 = { trigger = { gd_can_gain_trait_trigger = { TRAIT = vengeful } } add_trait = vengeful }
+			10 = { trigger = { gd_can_gain_trait_trigger = { TRAIT = deceitful } } add_trait = deceitful }
+			10 = { trigger = { gd_can_gain_trait_trigger = { TRAIT = ambitious } } add_trait = ambitious }
+			10 = { trigger = { gd_can_gain_trait_trigger = { TRAIT = wrathful } } add_trait = wrathful }
+			10 = { trigger = { gd_can_gain_trait_trigger = { TRAIT = arrogant } } add_trait = arrogant }
+			10 = { trigger = { gd_can_gain_trait_trigger = { TRAIT = callous } } add_trait = callous }
+		}
+	}
+}
+
+# switch trait $FROM$ for $TO$
+gd_swap_trait_effect = {
+	if = {
+		limit = { has_trait = $FROM$ }
+		remove_trait = $FROM$
+		if = {
+			limit = { NOT = { has_trait = $TO$ } }
+			add_trait = $TO$
+		}
+	}
+}
+
+# Trims a character down to 4 personality traits, removing `gd_is_neutral_trait_trigger` traits first.
+# Does not alter deceitful or vengeful to avoid neutering the P'o
+gd_trim_personality_effect = {
+	while = {
+		limit = { gd_personality_trait_count > 4 }
+		if = {
+			limit = { any_character_trait = { gd_is_neutral_trait_trigger = yes } }
+			random_character_trait = {
+				limit = { gd_is_neutral_trait_trigger = yes }
+				save_scope_as = gd_excess_trait
+			}
+		}
+		else = {
+			random_character_trait = {
+				limit = {
+					has_trait_category = personality
+					NOR = {
+						this = trait:deceitful
+						this = trait:vengeful
+					}
+				}
+				save_scope_as = gd_excess_trait
+			}
+		}
+		remove_trait = scope:gd_excess_trait
+	}
+}
+
+# Scope: the original character. Splits faith for Hun and Po, storing the original in `gd_original_faith`.
+# Intention is to swap each character to a fitting faith as appropriate such as via humanitatis for the Hun and via bestiae for the P'o.
+gd_divide_faith_effect = {
+	faith = { save_scope_as = gd_original_faith }
+	set_variable = { name = gd_original_faith value = scope:gd_original_faith }
+	scope:gd_po = { set_variable = { name = gd_original_faith value = scope:gd_original_faith } }
+
+	gd_hun_faith_effect = yes
+	scope:gd_po ?= { gd_po_faith_effect = yes }
+}
+
+# Scope: the original character. Handles setting hun faith for `gd_divide_faith_effect`, defaults to via humanitatis
+gd_hun_faith_effect = {
+	if = {
+		limit = { has_faith = faith:viatyrannus }
+		set_character_faith = faith:viaequitum
+	}
+	else_if = {
+		limit = { has_faith = faith:viadiabolis }
+		set_character_faith = faith:viacaeli
+	}
+	# Fallback
+	else_if = {
+		limit = {
+			OR = {
+				has_religion = religion:roadofbeast_religion
+				has_religion = religion:roadofsin_religion
+			}
+		}
+		set_character_faith = faith:viahumanitatis
+	}
+}
+
+# Scope: the p'o. Handles setting p'o faith for `gd_divide_faith_effect`, defaults to via bestiae
+gd_po_faith_effect = {
+	if = {
+		limit = { has_faith = faith:viahumanitatis }
+		set_character_faith = faith:viabestiae
+	}
+	else_if = {
+		limit = { has_faith = faith:viacaeli }
+		set_character_faith = faith:viadiabolis
+	}
+	else_if = {
+		limit = { has_faith = faith:viaequitum }
+		set_character_faith = faith:viatyrannus
+	}
+	else_if = {
+		limit = { has_faith = faith:codeofsamiel }
+		set_character_faith = faith:viavindicta
+	}
+	# Camarilla: to the Sabbat if it has been founded, otherwise the usual fallback
+	else_if = {
+		limit = {
+			has_religion = religion:camarilla_religion
+			any_ruler = { has_religion = religion:sabbat_religion }
+		}
+		set_character_faith = faith:pathofthebeast
+	}
+	# Fallback
+	else_if = {
+		limit = {
+			OR = {
+				has_religion = religion:camarilla_religion
+				has_religion = religion:roadofhumanity_religion
+				has_religion = religion:roadofheaven_religion
+			}
+			NOT = { has_faith = faith:viavindicta }
+		}
+		set_character_faith = faith:viabestiae
+	}
+}
+
+# Scope: the original character. Removes criminal traits and secrets from the original character onto the clone.
+# Sort of represents that whole Saulot "did he or didn't he do these conflicting atrocities", and represents the kind of cheap peace of trying to shift the blame onto the beast.
+gd_move_crimes_effect = {
+	remove_trait = adulterer
+	remove_trait = fornicator
+	remove_trait = deviant
+	remove_trait = kinslayer_1
+	remove_trait = kinslayer_2
+	remove_trait = kinslayer_3
+	remove_trait = incestuous
+	remove_trait = sodomite # your honour, i did not obliterate that twink
+	remove_trait = witch
+	remove_trait = cannibal
+	remove_trait = excommunicated
+	remove_trait = murderer
+	remove_trait = diablerist
+	remove_trait = oathbreaker
+
+	gd_move_secret_effect = { SECRET = secret_murder }
+	gd_move_secret_effect = { SECRET = secret_murder_attempt }
+	gd_move_secret_effect = { SECRET = secret_deviant }
+	gd_move_secret_effect = { SECRET = secret_cannibal }
+	gd_move_secret_effect = { SECRET = secret_incest }
+	gd_move_secret_effect = { SECRET = secret_witch }
+	gd_move_secret_effect = { SECRET = secret_diablerist }
+}
+
+# Scope: the original character. Moves secret $SECRET$ from the original onto `gd_po`
+gd_move_secret_effect = {
+	every_secret = {
+		limit = { secret_type = $SECRET$ }
+		if = {
+			limit = { exists = secret_target }
+			secret_target = { save_scope_as = gd_secret_target }
+			scope:gd_po = {
+				add_secret = { type = $SECRET$ target = scope:gd_secret_target }
+			}
+		}
+		else = {
+			scope:gd_po = {
+				add_secret = { type = $SECRET$ }
+			}
+		}
+		add_to_list = gd_moved_$SECRET$
+	}
+	every_in_list = {
+		list = gd_moved_$SECRET$
+		remove_secret = yes
+	}
+}
+
+# Scope: the original character. Copies the original's claims and gives the P'o a pressed claim on all of the original character's county or higher titles.
+gd_give_po_claims_effect = {
+	every_held_title = {
+		limit = { tier >= tier_county }
+		save_scope_as = gd_claimed_title
+		scope:gd_po = { add_pressed_claim = scope:gd_claimed_title } # I felt pressed made sense here since it's literally you 
+	}
+
+	every_claim = {
+		explicit = all
+		pressed = yes
+		save_scope_as = gd_claimed_title
+		scope:gd_po = { add_pressed_claim = scope:gd_claimed_title }
+	}
+	every_claim = {
+		explicit = all
+		pressed = no
+		save_scope_as = gd_claimed_title
+		scope:gd_po = { add_unpressed_claim = scope:gd_claimed_title }
+	}
+}
+
+# Scope: the original character. Mirrors POD_achieve_golconda_effect.
+# Grants the character a maxed out hun track on hun_and_po with 0 in po, plus `gd_hundred_clouds`
+gd_specialise_hun_effect = {
+	add_character_flag = gd_hun_half
+	add_trait_xp = { trait = hun_and_po track = gd_hun value = 100 }
+	add_trait_xp = { trait = hun_and_po track = gd_po value = -100 }
+
+	pod_combat_clear_char_form_cache_effect = yes
+	gd_remove_enlightenment_traits_effect = yes
+	add_trait = gd_hundred_clouds
+	add_character_flag = suppressed_clan_curse_flag
+	add_character_flag = suppressed_beast_flag
+
+	POD_remove_hunger_modifiers_effect = yes
+	add_character_modifier = bloodhunger0_modifier
+	POD_lose_ability_to_herd = yes
+	POD_remove_clan_curse_effect = yes
+	POD_abandon_journeys_of_type_effect = { TYPE = golconda_2 }
+}
+
+# Scope: the P'o. P'o equivalent of gd_specialise_hun_effect.
+# Grants the character a maxed out po track on hun_and_po with 0 in hun, plus `gd_unbound_beast`.
+# Clears true faith via `POD_lose_true_faith_effect`. Reapplies the clan curse if it was suppressed.
+gd_specialise_po_effect = {
+	if = {
+		limit = { NOT = { has_trait = hun_and_po } }
+		add_trait = hun_and_po
+	}
+	add_trait_xp = { trait = hun_and_po track = gd_hun value = -100 }
+	add_trait_xp = { trait = hun_and_po track = gd_po value = 100 }
+
+	gd_remove_enlightenment_traits_effect = yes
+	POD_lose_true_faith_effect = yes # also clears the masteries, beatific and faith perks copied by gd_copy_power_effect
+	add_trait = gd_unbound_beast
+
+	# return clan curse if enlightenment was already achieved
+	if = {
+		limit = {
+			scope:cloned_character = {
+				OR = {
+					has_trait = golconda
+					has_trait = azhi_dahaka
+				}
+			}
+		}
+		POD_reapply_clan_curse_effect = yes
+	}
+}
+
+# Scope: character scope. Removes golconda, azhi dahaka, or their respective learning traits
+gd_remove_enlightenment_traits_effect = {
+	remove_trait = golconda
+	remove_trait = golconda_seeker
+	remove_trait = azhi_dahaka
+	remove_trait = azhi_dahaka_scholar
+}
+
+# Scope: the P'o. Buffs the P'o for when the player stays as the Hun.
+# Effects include: Adding a unique modifier, granting `deceitful` and `vengeful`, granting two intrigue trees, ensuring they find a kingdom to fight over, and many more.
+# See implementation if you need to know what's going on here.
+gd_prepare_npc_po_effect = {
+	add_character_flag = gd_po_antagonist
+	add_character_modifier = gd_po_antagonist_modifier # this modifier makes the antagonist better at intrigue, but also alters their personality to be more vengeful and less honourable
+	gd_force_trait_effect = { TRAIT = deceitful OPPOSITE = honest }
+	gd_force_trait_effect = { TRAIT = vengeful OPPOSITE = forgiving }
+	gd_trim_personality_effect = yes
+	POD_assign_lifestyle = { LIFESTYLE = skulduggery }
+	POD_assign_lifestyle = { LIFESTYLE = intimidation }
+
+	add_gold = gd_po_starting_gold
+	add_prestige = gd_po_starting_prestige
+	
+	# landless adventurers require a certain amount of fame to go to war and claim territory and this ensures they have that
+	if = {
+		limit = { prestige_level < gd_po_required_fame_level }
+		add_prestige_level = {
+			value = gd_po_required_fame_level
+			subtract = prestige_level
+		}
+	}
+
+	gd_finish_po_ashen_tracks_effect = yes
+	gd_build_po_camp_effect = yes
+	gd_send_po_far_away_effect = yes
+	gd_add_po_commander_traits_effect = yes
+	gd_create_po_army_effect = yes
+
+	# Any nearby kingdom will do for now, so it is a Legitimist before the AI can pick another purpose
+	save_scope_as = gd_claimant
+	scope:gd_po_county.title_province ?= { save_scope_as = gd_claimant_location }
+	if = {
+		limit = { exists = scope:gd_claimant_location }
+		gd_claim_nearest_kingdom_effect = { FILTER = always }
+	}
+	gd_make_po_legitimist_effect = yes
+	trigger_event = { id = gd_hunpo.33 days = 1 } # once its army counts towards its strength
+	gd_schedule_po_kingdom_checks_effect = yes
+}
+
+# Scope: the P'o. Grants 5 units of 4 size handpicked faithful. Selected as they have +7 slots from ashen adventurer modifier, and like to recruit handpicked faithful.
+# The AI won't look for land with fewer than 500 soldiers so this ensures they can kick ass and take names.
+gd_create_po_army_effect = {
+	while = {
+		count = 5
+		create_maa_regiment = { type = handpicked_faithful check_can_recruit = no size = 4 }
+	}
+}
+
+# Scope: the P'o. Ensures the P'o is a conqueror if possible (landed), by removing `used_to_be_conqueror` flag and `lost_wars` variable then running `POD_become_scripted_conqueror`.
+# Important for making sure the P'o keeps expanding.
+gd_make_po_conqueror_effect = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_character_flag = gd_po_antagonist
+			is_landed = yes
+			top_liege = this
+			is_tributary = no
+			NOT = { any_owned_story = { story_type = story_conqueror } }
+		}
+		# If it has lost the story before, through ten years of peace or three lost wars for example, undo the cost and conditions
+		if = {
+			limit = { has_character_flag = used_to_be_conqueror }
+			remove_character_flag = used_to_be_conqueror
+			remove_variable = lost_wars
+			add_prestige_level = 2
+		}
+		POD_become_scripted_conqueror = yes	# ignores the conqueror frequency game rule
+	}
+}
+
+# Scope: character. Ensure character has trait $TRAIT$, and removes $OPPOSITE$
+gd_force_trait_effect = {
+	if = {
+		limit = { NOT = { has_trait = $TRAIT$ } }
+		remove_trait = $OPPOSITE$
+		add_trait = $TRAIT$
+	}
+}
+
+# Scope: the P'o. Grants commander traits at full experience, with the terrain one matching where the camp starts.
+# Ensures the antagonist is able to trade blows or beat their neighbours.
+gd_add_po_commander_traits_effect = {
+	gd_add_full_trait_effect = { TRAIT = aggressive_attacker }
+	if = {
+		limit = { NOT = { has_trait = cautious_leader } }
+		gd_add_full_trait_effect = { TRAIT = reckless }
+	}
+	if = {
+		limit = {
+			scope:gd_po_county.title_province ?= {
+				OR = { terrain = forest terrain = taiga }
+			}
+		}
+		gd_add_full_trait_effect = { TRAIT = forest_fighter }
+	}
+	else_if = {
+		limit = {
+			scope:gd_po_county.title_province ?= {
+				OR = { terrain = hills terrain = terraced_hills terrain = mountains terrain = wetlands }
+			}
+		}
+		gd_add_full_trait_effect = { TRAIT = rough_terrain_expert }
+	}
+	else_if = {
+		limit = {
+			scope:gd_po_county.title_province ?= {
+				OR = { terrain = desert terrain = desert_mountains terrain = drylands terrain = oasis }
+			}
+		}
+		gd_add_full_trait_effect = { TRAIT = desert_warrior }
+	}
+	else_if = {
+		limit = {
+			scope:gd_po_county.title_province ?= { terrain = jungle }
+		}
+		gd_add_full_trait_effect = { TRAIT = jungle_stalker }
+	}
+	# plains, farmlands, steppe and floodplains
+	else = {
+		gd_add_full_trait_effect = { TRAIT = open_terrain_expert }
+	}
+}
+
+# Scope: character. Adds $TRAIT$ to character then adds 100 trait xp.
+gd_add_full_trait_effect = {
+	if = {
+		limit = { NOT = { has_trait = $TRAIT$ } }
+		add_trait = $TRAIT$
+	}
+	add_trait_xp = { trait = $TRAIT$ value = 100 }
+}
+
+# Scope: the P'o. Completes the ashen adventurer trait tracks, including granting the `ashen_grandmaster` buffs to grant handpicked faithful, +7 recruits and improved counter efficiency.
+# This ensures the P'o kicks as much ass as a powergamer (hopefully), and doesn't get destroyed too hard by a doomstack specially built to counter them.
+gd_finish_po_ashen_tracks_effect = {
+	if = {
+		limit = { NOT = { has_trait = ashen_adventurer } }
+		add_trait = ashen_adventurer
+	}
+	add_trait_xp = { trait = ashen_adventurer track = ashen_grandmaster value = 100 }
+	add_trait_xp = { trait = ashen_adventurer track = ashen_ambassador value = 100 }
+	add_trait_xp = { trait = ashen_adventurer track = ashen_cult value = 100 }
+	add_trait_xp = { trait = ashen_adventurer track = ashen_caravan value = 100 }
+	POD_set_military_order_precept = { PRECEPT = flag:specific }
+	set_variable = { name = military_order_rank value = 3 }
+	add_character_modifier = ashen_grandmaster_specific_3
+	add_character_modifier = ashen_grandmaster_specialists_3
+}
+
+# Scope: the P'o. Grants a level 6 main camp with the clan's building, and the four ashen branches at level 6 with their rooms filled.
+gd_build_po_camp_effect = {
+	gd_add_camp_building_levels_effect = { BUILDING = camp_main }
+	gd_add_po_clan_building_effect = yes
+
+	# The ashen branches, which each need their track
+	gd_add_ashen_building_effect = { BUILDING = vampire_military_order }
+	gd_add_camp_building_effect = { BUILDING = vampire_military_our_cause_1 }
+	gd_add_camp_building_effect = { BUILDING = vampire_military_our_cause_2 }
+	gd_add_camp_building_effect = { BUILDING = vampire_military_our_cause_3 }
+
+	gd_add_ashen_building_effect = { BUILDING = vampire_cult }
+	gd_add_camp_building_effect = { BUILDING = vampire_cult_cells }
+	gd_add_camp_building_effect = { BUILDING = vampire_cult_acolytes }
+	gd_add_camp_building_effect = { BUILDING = vampire_cult_sheperd }
+
+	gd_add_ashen_building_effect = { BUILDING = vampire_caravan }
+	gd_add_camp_building_effect = { BUILDING = vampire_caravan_defenses }
+	gd_add_camp_building_effect = { BUILDING = vampire_caravan_bartering_grounds }
+	gd_add_camp_building_effect = { BUILDING = vampire_caravan_blood_dolls }
+
+	gd_add_ashen_building_effect = { BUILDING = vampire_ambassador }
+	gd_add_camp_building_effect = { BUILDING = vampire_ambassador_team }
+	gd_add_camp_building_effect = { BUILDING = vampire_ambassador_foreign_contacts }
+	gd_add_camp_building_effect = { BUILDING = vampire_ambassador_musicians }
+}
+
+# Scope: the P'o. Grants the relevant clan building to the domicile.
+gd_add_po_clan_building_effect = {
+	if = {
+		limit = { is_tzimisce_clan_or_bloodline_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_tzimisce_fleshcrafting_laboratory }
+	}
+	else_if = {
+		limit = { is_brujah_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_brujah_agora }
+	}
+	else_if = {
+		limit = { is_gangrel_clan_or_bloodline_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_gangrel_beast_den }
+	}
+	else_if = {
+		limit = { is_malkavian_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_malkavian_oracles_chamber }
+	}
+	else_if = {
+		limit = { is_nosferatu_clan_or_bloodline_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_nosferatu_warren_network }
+	}
+	else_if = {
+		limit = { is_toreador_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_toreador_salon }
+	}
+	else_if = {
+		limit = { is_tremere_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_tremere_chantry_annex }
+	}
+	else_if = {
+		limit = { is_ventrue_clan_or_bloodline_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_ventrue_throne_hall }
+	}
+	else_if = {
+		limit = { OR = { is_lasombra_trigger = yes is_kiasyd_trigger = yes } }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_lasombra_shadow_nave }
+	}
+	else_if = {
+		limit = { is_assamite_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_assamite_vault }
+	}
+	else_if = {
+		limit = { is_cappadocian_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_cappadocian_ossuary }
+	}
+	else_if = {
+		limit = { is_setite_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_setite_hidden_temple }
+	}
+	else_if = {
+		limit = { is_giovanni_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_giovanni_counting_house }
+	}
+	else_if = {
+		limit = { is_ravnos_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_ravnos_jati_refuge }
+	}
+	else_if = {
+		limit = { is_nagaraja_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_nagaraja_pilgrimage_alcove }
+	}
+	else_if = {
+		limit = { is_impundulu_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_impundulu_bomkazi_compound }
+	}
+	else_if = {
+		limit = { is_salubri_trigger = yes has_trait = salubri_healer }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_salubri_mending_cell }
+	}
+	else_if = {
+		limit = { is_salubri_trigger = yes has_trait = salubri_warrior }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_salubri_reliquary }
+	}
+	else_if = {
+		limit = { is_salubri_trigger = yes has_trait = salubri_watcher }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_salubri_chronicle_vault }
+	}
+	else_if = {
+		limit = { is_baali_trigger = yes }
+		gd_add_camp_building_levels_effect = { BUILDING = vampire_baali_pit }
+	}
+}
+
+# Scope: P'o. Adds $BUILDING$_01->06 to the camp/domicile.
+gd_add_camp_building_levels_effect = {
+	gd_add_camp_building_effect = { BUILDING = $BUILDING$_01 }
+	gd_add_camp_building_effect = { BUILDING = $BUILDING$_02 }
+	gd_add_camp_building_effect = { BUILDING = $BUILDING$_03 }
+	gd_add_camp_building_effect = { BUILDING = $BUILDING$_04 }
+	gd_add_camp_building_effect = { BUILDING = $BUILDING$_05 }
+	gd_add_camp_building_effect = { BUILDING = $BUILDING$_06 }
+}
+
+# Scope: P'o. Adds $BUILDING$_01->061 (alternate/ashen track) to the camp/domicile.
+gd_add_ashen_building_effect = {
+	gd_add_camp_building_effect = { BUILDING = $BUILDING$_01 }
+	gd_add_camp_building_effect = { BUILDING = $BUILDING$_021 }
+	gd_add_camp_building_effect = { BUILDING = $BUILDING$_031 }
+	gd_add_camp_building_effect = { BUILDING = $BUILDING$_041 }
+	gd_add_camp_building_effect = { BUILDING = $BUILDING$_051 }
+	gd_add_camp_building_effect = { BUILDING = $BUILDING$_061 }
+}
+
+# Scope: P'o. Adds $BUILDING$ to the domicile if it does not yet have it or higher
+gd_add_camp_building_effect = {
+	domicile ?= {
+		if = {
+			limit = { NOT = { has_domicile_building_or_higher = $BUILDING$ } }
+			add_domicile_building = $BUILDING$
+		}
+	}
+}
+
+# Scope: the P'o. Moves the camp to a random county at least half as far from the Hun as the farthest one, away from conquerors.
+# It's not perfect but this gives the P'o space from the player, while also reduces the chances of them getting boxed in by a bigger badder empire.
+gd_send_po_far_away_effect = {
+	ordered_county = {
+		limit = { exists = holder }
+		order_by = {
+			value = "title_province.squared_distance(scope:gd_hun.capital_province)"
+		}
+		save_scope_as = gd_farthest_county
+	}
+	save_scope_value_as = {
+		name = gd_minimum_distance
+		value = {
+			value = "scope:gd_farthest_county.title_province.squared_distance(scope:gd_hun.capital_province)"
+			multiply = 0.25	# squared, so half the distance
+		}
+	}
+
+	every_independent_ruler = {
+		limit = { has_trait = conqueror }
+		add_to_list = gd_conquerors
+	}
+	random_county = {
+		limit = {
+			exists = holder
+			holder.top_liege != scope:gd_hun.top_liege
+			title_province = {
+				squared_distance = { target = scope:gd_hun.capital_province value >= scope:gd_minimum_distance }
+			}
+			save_temporary_scope_as = gd_checked_county
+			NOT = {
+				any_in_list = {
+					list = gd_conquerors
+					OR = {
+						this = scope:gd_checked_county.holder.top_liege
+						capital_province = {
+							squared_distance = { target = scope:gd_checked_county.title_province value < squared_distance_huge }
+						}
+					}
+				}
+			}
+		}
+		save_scope_as = gd_po_county
+	}
+	if = {
+		limit = { exists = scope:gd_po_county }
+		domicile ?= { move_domicile = scope:gd_po_county.title_province }
+		set_location = scope:gd_po_county.title_province
+
+		add_unpressed_claim = scope:gd_po_county
+		scope:gd_po_county = {
+			every_neighboring_county = {
+				limit = { exists = holder }
+				save_scope_as = gd_nearby_county
+				scope:gd_po = { add_unpressed_claim = scope:gd_nearby_county }
+			}
+		}
+	}
+}
+
+
+# Scope: the P'o. Keeps a landless P'o hunting for a kingdom. Legitimists only fight for kingdoms they have a claim on, so it gets a claim on the nearest one it can beat whenever it has none worth pressing.
+# Safe to repeat.
+gd_aim_po_at_kingdom_effect = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_character_flag = gd_po_antagonist
+			government_has_flag = government_is_landless_adventurer
+			is_landed = no
+			is_at_war = no
+		}
+		save_scope_as = gd_claimant
+		domicile.domicile_location = { save_scope_as = gd_claimant_location }
+		if = {
+			limit = {
+				NOT = {
+					any_claim = {
+						tier >= tier_kingdom
+						holder ?= { gd_is_beatable_ruler_trigger = yes }
+					}
+				}
+			}
+			gd_claim_nearest_kingdom_effect = { FILTER = gd_is_beatable_ruler_trigger }
+		}
+		gd_make_po_legitimist_effect = yes
+		# The AI routine that goes looking for wars, which otherwise starts with the yearly pulse
+		if = {
+			limit = { NOT = { owns_story_of_type = story_adventurer_ai } }
+			create_story = { type = story_adventurer_ai }
+		}
+	}
+}
+
+# Scope: the P'o. Requires scope:gd_claimant and scope:gd_claimant_location. Claims the nearest independent kingdom that is not a conqueror where the ruler passes $FILTER$
+gd_claim_nearest_kingdom_effect = {
+	ordered_independent_ruler = {
+		limit = {
+			is_ai = yes
+			any_held_title = { title_tier = kingdom is_titular = no }
+			is_tributary = no
+			NOT = { has_trait = conqueror }
+			$FILTER$ = yes
+		}
+		order_by = {
+			value = 0
+			subtract = "capital_province.squared_distance(scope:gd_claimant_location)"
+		}
+		random_held_title = {
+			limit = { tier = tier_kingdom is_titular = no }
+			save_scope_as = gd_claimed_kingdom
+		}
+	}
+	if = {
+		limit = { exists = scope:gd_claimed_kingdom }
+		add_pressed_claim = scope:gd_claimed_kingdom
+	}
+}
+
+# Scope: the P'o. Makes the P'o a legitimist. Needs a claim on a kingdom first.
+gd_make_po_legitimist_effect = {
+	if = {
+		limit = {
+			NOT = { has_realm_law = camp_purpose_legitimists }
+			ep3_can_have_legitimists_camp_purpose_trigger = yes
+		}
+		add_realm_law = camp_purpose_legitimists
+	}
+}
+
+# Scope: the P'o. Schedules `gd_hunpo.33` to cover the gaps between yearly pulses so it doesn't idle for long after losing a war
+gd_schedule_po_kingdom_checks_effect = {
+	trigger_event = { id = gd_hunpo.33 days = 90 }
+	trigger_event = { id = gd_hunpo.33 days = 180 }
+	trigger_event = { id = gd_hunpo.33 days = 270 }
+}

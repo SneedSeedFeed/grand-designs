@@ -1,0 +1,9 @@
+﻿# relationship for the hun as seen by the p'o
+gd_hun_counterpart = {
+	corresponding = gd_po_counterpart
+}
+
+# relationship for the p'o as seen by the hun
+gd_po_counterpart = {
+	corresponding = gd_hun_counterpart
+}

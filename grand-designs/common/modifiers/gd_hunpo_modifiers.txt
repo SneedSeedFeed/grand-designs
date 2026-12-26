@@ -1,0 +1,12 @@
+﻿# buffs for the npc version of P'o that will hopefully push them towards wanting the player dead and doing it
+gd_po_antagonist_modifier = {
+	icon = intrigue_positive
+	intrigue = 10
+	owned_hostile_scheme_success_chance_add = 20
+	owned_hostile_scheme_success_chance_max_add = 10
+	owned_scheme_secrecy_add = 20
+
+	# part of me thinks this might be too much since the P'o will make a million and one rivals. however, it's kinda fitting
+	ai_vengefulness = 100
+	ai_honor = -100
+}

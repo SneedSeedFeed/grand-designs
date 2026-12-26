@@ -1,0 +1,20 @@
+﻿# localisation for the "This is you" label for the hun and po
+gd_this_is_you = {
+	type = character
+
+	text = {
+		trigger = { 
+			OR = {
+				has_character_flag = gd_hun_half
+				has_character_flag = gd_po_half
+			} 
+		}
+		localization_key = gd_this_is_you_hun_po
+	}
+
+	text = {
+		trigger = { always = yes }
+		fallback = yes
+		localization_key = gd_this_is_you_default
+	}
+}

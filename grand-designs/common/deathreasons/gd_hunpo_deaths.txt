@@ -1,0 +1,11 @@
+﻿# character was used as the vessel / physical components to perform the split
+death_gd_hunpo_sacrifice = {
+	icon = "death_murder.dds"
+	public_knowledge = yes
+}
+
+# hun/p'o was diablerised by their alternate half
+death_gd_hunpo_rejoined = {
+	icon = "death_unknown.dds"
+	public_knowledge = yes
+}

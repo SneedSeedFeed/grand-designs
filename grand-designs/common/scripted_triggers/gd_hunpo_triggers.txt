@@ -1,0 +1,96 @@
+﻿# Checks a character is a landed player that owns the landless DLC, has the hun_and_po trait but hasn't yet performed the split
+gd_hunpo_can_pursue_trigger = {
+	is_ai = no
+	is_landed = yes
+	has_ep3_dlc_trigger = yes # the P'o starts as a landless adventurer so we need the DLC
+	has_trait = hun_and_po
+	POD_is_vampire_or_abomination_trigger = yes
+	NOR = {
+		has_character_flag = gd_hun_half
+		has_character_flag = gd_po_half
+	}
+}
+
+# is the character a blood sorcerer of at least 6th generation
+gd_hunpo_is_suitable_sorcerer_trigger = {
+	is_adult = yes
+	is_imprisoned = no
+	has_trait = bloodsorcerydiscipline
+	POD_is_vampire_or_abomination_trigger = yes
+	has_trait_rank = {
+		trait = vampgeneration
+		rank <= 6
+	}
+}
+
+# is the player or one of their courtiers a blood sorcerer of at least 6th generation
+gd_hunpo_has_sorcerer_trigger = {
+	OR = {
+		gd_hunpo_is_suitable_sorcerer_trigger = yes
+		any_courtier = { gd_hunpo_is_suitable_sorcerer_trigger = yes }
+	}
+}
+
+# checks if the player owns any book or the flag for fast testing until I come up with a list of research materials
+gd_hunpo_has_book_trigger = {
+	OR = {
+		any_character_artifact = { artifact_type = book }
+		has_character_flag = gd_fast_testing
+	}
+}
+
+# checks a character is a living adult that is mortal or mortal adjacent (mortal hunter without true faith)
+gd_hunpo_valid_sacrifice_trigger = {
+	is_alive = yes
+	is_adult = yes
+	OR = { 
+		POD_is_mortal_trigger = yes # iirc just does has_trait = mortal at the moment
+		AND = {
+			has_trait = supehunter # hunters are mortal enough
+			NOT = { has_trait = dhampyr } # but not these ones
+			NOT = { has_trait = truefaith }
+		}
+	}
+}
+
+# Trait scope, traits that are compatible with both hun and po
+gd_is_neutral_trait_trigger = {
+	OR = {
+		this = trait:brave
+		this = trait:craven
+		this = trait:shy
+		this = trait:gregarious
+		this = trait:zealous
+		this = trait:cynical
+		this = trait:eccentric
+	}
+}
+
+# Character scope. Checks they lack $TRAIT$ or any opposite trait
+gd_can_gain_trait_trigger = {
+	NOT = { has_trait = $TRAIT$ }
+	NOT = {
+		any_character_trait = {
+			any_opposite_trait = { this = trait:$TRAIT$ }
+		}
+	}
+}
+
+# Checks a ruler is likely beatable by scope:gd_claimant, mirror of ep3_adventurer_ai_valid_war_target_trigger that leaves out tributaries to avoid their suzerain
+gd_is_beatable_ruler_trigger = {
+	is_landed = yes
+	top_liege = this
+	in_diplomatic_range = scope:gd_claimant
+	reverse_opinion = {
+		target = scope:gd_claimant
+		value <= 0
+	}
+	NOR = {
+		is_allied_to = scope:gd_claimant
+		scope:gd_claimant = { has_truce = prev }
+		is_tributary = yes
+		government_has_flag = government_is_tribal
+		has_trait = conqueror
+	}
+	current_strength_with_allies_value < scope:gd_claimant.current_strength_with_allies_seventy_five_percent_value
+}

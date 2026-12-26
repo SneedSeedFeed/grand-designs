@@ -1,0 +1,71 @@
+﻿# OVERRIDE of PoD's hun_and_po (common/traits/00_POD_traits.txt)
+
+hun_and_po = {
+	POD_terrain_dharma_xp_gain_min_combat_roll = POD_kueijin_dharma_xp_passive_value_medium
+	monthly_lifestyle_xp_gain_mult = 0.25
+
+	tracks = {
+		gd_hun = {
+			100 = {}
+		}
+		gd_po = {
+			100 = { stress_gain_mult = 0.5 }
+		}
+	}
+
+	shown_in_ruler_designer = no
+
+	icon = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = yinyang_balanced.dds
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = gd_hun_half }
+				desc = yang_imbalanced.dds
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = gd_po_half }
+				desc = yin_imbalanced.dds
+			}
+			desc = yinyang_balanced.dds
+		}
+	}
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hun_and_po
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = gd_hun_half }
+				desc = trait_gd_hun_half
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = gd_po_half }
+				desc = trait_gd_po_half
+			}
+			desc = trait_hun_and_po
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_hun_and_po_desc
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = gd_hun_half }
+				desc = trait_gd_hun_half_desc
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = gd_po_half }
+				desc = trait_gd_po_half_desc
+			}
+			desc = trait_hun_and_po_desc
+		}
+	}
+}

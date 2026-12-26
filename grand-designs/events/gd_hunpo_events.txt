@@ -1,0 +1,164 @@
+﻿namespace = gd_hunpo
+
+# Research finished
+gd_hunpo.10 = {
+	type = character_event
+	title = gd_hunpo.10.t
+	desc = gd_hunpo.10.desc
+	theme = learning
+	left_portrait = { character = root }
+
+	immediate = { set_variable = { name = gd_hunpo_stage value = 2 } }
+
+	option = { name = gd_hunpo.10.a }
+}
+
+# Materials gathered
+gd_hunpo.20 = {
+	type = character_event
+	title = gd_hunpo.20.t
+	desc = gd_hunpo.20.desc
+	theme = faith
+	left_portrait = { character = root }
+
+	immediate = { set_variable = { name = gd_hunpo_stage value = 4 } }
+
+	option = { name = gd_hunpo.20.a }
+}
+
+# The ritual. Expects scope:gd_sacrifice from the decision.
+gd_hunpo.30 = {
+	type = character_event
+	title = gd_hunpo.30.t
+	desc = gd_hunpo.30.desc
+	theme = faith
+	left_portrait = { character = root }
+	right_portrait = { character = scope:gd_sacrifice }
+
+	option = {
+		name = gd_hunpo.30.a
+		execute_opinion_effect = { VICTIM = scope:gd_sacrifice EXECUTIONER = root }
+		scope:gd_sacrifice = {
+			death = {
+				death_reason = death_gd_hunpo_sacrifice
+				killer = root
+			}
+		}
+		trigger_event = gd_hunpo.31
+	}
+}
+
+# The P'o emerges
+gd_hunpo.31 = {
+	type = character_event
+	title = gd_hunpo.31.t
+	desc = {
+		desc = gd_hunpo.31.desc
+		triggered_desc = {
+			trigger = { is_lasombra_trigger = yes }
+			desc = gd_hunpo.31.lasombra
+		}
+		desc = gd_hunpo.31.choice
+	}
+	theme = faith
+	left_portrait = { character = root }
+	right_portrait = { character = scope:gd_po }
+
+	immediate = {
+		hidden_effect = { gd_split_soul_effect = yes }
+	}
+
+	# Stay as the Hun
+	option = {
+		name = gd_hunpo.31.hun
+		custom_tooltip = gd_hunpo_stay_hun_tt
+		hidden_effect = {
+			scope:gd_po = { gd_prepare_npc_po_effect = yes }
+		}
+	}
+
+	# Continue as the P'o
+	option = {
+		name = gd_hunpo.31.po
+		trigger = { scope:gd_po = { is_playable_character = yes } }
+		add_internal_flag = special
+		custom_tooltip = gd_hunpo_play_po_tt
+		hidden_effect = {
+			set_player_character = scope:gd_po
+		}
+	}
+}
+
+# Fired by gd_hunpo_on_government_change when the npc P'o lands. Makes them a conqueror.
+gd_hunpo.32 = {
+	hidden = yes
+
+	immediate = { gd_make_po_conqueror_effect = yes }
+}
+
+# Fired by gd_prepare_npc_po_effect and gd_schedule_po_kingdom_checks_effect, points them at a kingdom to conquer.
+gd_hunpo.33 = {
+	hidden = yes
+
+	immediate = { gd_aim_po_at_kingdom_effect = yes }
+}
+
+# Debug event that grants the trait, resources, a sorcerer and a sacrifice, and cuts both delays to one day.
+gd_hunpo.9000 = {
+	type = character_event
+	orphan = yes
+	title = gd_hunpo.9000.t
+	desc = gd_hunpo.9000.desc
+	theme = learning
+	left_portrait = { character = root }
+
+	trigger = {
+		is_ai = no
+		is_landed = yes
+		POD_is_vampire_or_abomination_trigger = yes
+	}
+
+	option = {
+		name = gd_hunpo.9000.a
+		add_character_flag = gd_fast_testing
+		if = {
+			limit = { NOT = { has_trait = hun_and_po } }
+			add_trait = hun_and_po # doesn't grant dharma but whatever man
+		}
+		add_gold = 5000
+		add_piety = 10000
+		if = {
+			limit = { NOT = { gd_hunpo_has_sorcerer_trigger = yes } }
+			create_character = {
+				save_scope_as = gd_test_sorcerer
+				age = 100
+				gender = female
+				faith = root.faith
+				culture = root.culture
+				employer = root
+				random_traits = no
+				trait = vampire
+				trait = vampgeneration5
+				trait = bloodsorcery
+			}
+		}
+		if = {
+			limit = {
+				NOT = { any_prisoner = { gd_hunpo_valid_sacrifice_trigger = yes } }
+			}
+			create_character = {
+				save_scope_as = gd_test_sacrifice
+				age = 30
+				gender = male
+				faith = root.faith
+				culture = root.culture
+				location = root.location
+				random_traits = no
+				trait = mortal
+			}
+			imprison = { target = scope:gd_test_sacrifice type = dungeon }
+		}
+	}
+
+	option = { name = gd_hunpo.9000.b }
+}

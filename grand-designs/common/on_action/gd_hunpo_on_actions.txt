@@ -1,0 +1,60 @@
+﻿# upon acquiring hun_and_po, initialise the hun and po tracks to 100
+on_trait_gained = {
+	on_actions = { gd_hunpo_on_trait_gained }
+}
+
+# upon acquiring hun_and_po, initialise the hun and po tracks to 100
+gd_hunpo_on_trait_gained = {
+	trigger = { scope:trait = trait:hun_and_po }
+	effect = { gd_initialise_soul_tracks_effect = yes }
+}
+
+# yearly pulse that ensures the p'o stays a conqueror and has (or is trying to acquire) territory.
+# Additionally ensures that all hun_and_po trait tracks are initialised
+yearly_playable_pulse = {
+	on_actions = {
+		gd_hunpo_yearly_playable
+		gd_hunpo_yearly_po_conqueror
+		gd_hunpo_yearly_po_kingdom
+	}
+}
+
+# initialise soul tracks every year for any characters that gained hun_and_po before this mod was installed
+gd_hunpo_yearly_playable = {
+	trigger = { has_trait = hun_and_po }
+	effect = { gd_initialise_soul_tracks_effect = yes }
+}
+
+# gives the P'o conqueror the day after it takes land
+on_government_change = {
+	on_actions = { gd_hunpo_on_government_change }
+}
+
+# upon the NPC p'o switching from landless adventurer, schedules an event in 1 day to grant conqueror story + trait
+gd_hunpo_on_government_change = {
+	trigger = {
+		has_character_flag = gd_po_antagonist
+		scope:old_government = government_type:landless_adventurer_government
+	}
+	effect = {
+		trigger_event = { id = gd_hunpo.32 days = 1 }
+	}
+}
+
+# every year, ensures an NPC p'o is a conqueror 
+gd_hunpo_yearly_po_conqueror = {
+	trigger = { has_character_flag = gd_po_antagonist }
+	effect = { gd_make_po_conqueror_effect = yes }
+}
+
+# finds the NPC P'o a new kingdom if its claims are lost or have become too well defended
+gd_hunpo_yearly_po_kingdom = {
+	trigger = {
+		has_character_flag = gd_po_antagonist
+		is_landed = no
+	}
+	effect = {
+		gd_aim_po_at_kingdom_effect = yes
+		gd_schedule_po_kingdom_checks_effect = yes
+	}
+}
