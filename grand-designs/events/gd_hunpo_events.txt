@@ -1,16 +1,5 @@
 ﻿namespace = gd_hunpo
 
-# Research finished
-gd_hunpo.10 = {
-	type = character_event
-	title = gd_hunpo.10.t
-	desc = gd_hunpo.10.desc
-	theme = learning
-	left_portrait = { character = root }
-
-	option = { name = gd_hunpo.10.a }
-}
-
 # The ritual. Expects scope:gd_sacrifice from the decision.
 gd_hunpo.30 = {
 	type = character_event
