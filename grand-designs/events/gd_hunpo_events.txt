@@ -27,12 +27,12 @@ gd_hunpo.31 = {
 	type = character_event
 	title = gd_hunpo.31.t
 	desc = {
-		desc = gd_hunpo.31.desc
+		desc = gd_hunpo.31.desc_1
 		triggered_desc = {
 			trigger = { is_lasombra_trigger = yes }
 			desc = gd_hunpo.31.lasombra
 		}
-		desc = gd_hunpo.31.choice
+		desc = gd_hunpo.31.desc_2
 	}
 	theme = faith
 	left_portrait = { character = root }

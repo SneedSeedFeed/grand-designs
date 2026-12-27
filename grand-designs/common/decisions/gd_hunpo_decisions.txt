@@ -1,6 +1,6 @@
 ﻿# initial decision to do the research to work out how to split yourself
 gd_hunpo_research_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_eternal_knowledge.dds" }
 	decision_group_type = major
 	ai_check_interval = 0
 	desc = gd_hunpo_research_decision_desc
@@ -34,7 +34,7 @@ gd_hunpo_research_decision = {
 
 # actually perform the ritual
 gd_hunpo_ritual_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_bloodsurge.dds" }
 	decision_group_type = major
 	ai_check_interval = 0
 	desc = gd_hunpo_ritual_decision_desc
