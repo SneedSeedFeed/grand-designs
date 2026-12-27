@@ -12,11 +12,8 @@ gd_hunpo_research_decision = {
 		NOT = { has_character_flag = gd_hunpo_researched }
 	}
 	is_valid = {
-		trigger_if = {
-			limit = { NOT = { has_character_flag = gd_fast_testing } }
-			gd_hunpo_can_perceive_soul_trigger = yes
-			gd_hunpo_can_theorise_split_trigger = yes
-		}
+		gd_hunpo_can_perceive_soul_trigger = yes
+		gd_hunpo_can_theorise_split_trigger = yes
 	}
 	is_valid_showing_failures_only = { is_available_adult = yes }
 	cost = { piety = gd_hunpo_research_piety }
