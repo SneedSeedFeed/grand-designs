@@ -17,7 +17,7 @@
 
  gd_po_antagonist_modifier: "Driven Beast"
  # I'm vaguely trying to evoke Johan in Monster or a prime asset in The Outlast Trials. Someone capable of causing a bloody revolution.
- gd_po_antagonist_modifier_desc: "This character possesses a disturbing charisma, a force of will capable of drawing others into their frenzy.\n\n" 
+ gd_po_antagonist_modifier_desc: "This character possesses a disturbing charisma, a force of will capable of drawing others into their frenzy.\n\n"
 
  gd_other_half_opinion: "#beast You cast me out!#!"
 
@@ -56,7 +56,9 @@
  nemesis_gd_split_soul_corresponding: "[TARGET_CHARACTER.GetUIName] was cast out of their soul by [CHARACTER.GetUIName]"
 
  gd_hun_counterpart: "Higher Soul"
+ gd_hun_counterpart_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Higher Soul"
  gd_po_counterpart: "Lower Soul"
+ gd_po_counterpart_desc: "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Lower Soul"
 
  gd_this_is_you_hun_po: "This is most of you"
  gd_this_is_you_default: "[ROOT.Char.Custom('ThisIsYou')]"

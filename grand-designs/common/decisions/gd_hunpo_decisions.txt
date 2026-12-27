@@ -85,7 +85,7 @@ gd_hunpo_ritual_decision = {
 	effect = {
 		custom_tooltip = gd_hunpo_ritual_effect_tt
 		hidden_effect = {
-			scope:selected_item = { save_scope_as = gd_sacrifice }
+			scope:selected_item ?= { save_scope_as = gd_sacrifice }
 			trigger_event = gd_hunpo.30
 		}
 	}
