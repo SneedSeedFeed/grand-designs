@@ -26,7 +26,6 @@ gd_hunpo_research_decision = {
 		hidden_effect = {
 			gd_initialise_soul_tracks_effect = yes
 			add_character_flag = gd_hunpo_researched
-			trigger_event = gd_hunpo.10
 		}
 	}
 	ai_potential = { always = no }
@@ -46,8 +45,6 @@ gd_hunpo_ritual_decision = {
 	widget = {
 		gui = "decision_view_widget_select_character"
 		controller = select_scope_object
-		show_from_start = yes
-		decision_to_second_step_button = "SELECT"
 
 		setup_items = {
 			scope:actor = {
@@ -57,7 +54,10 @@ gd_hunpo_ritual_decision = {
 				}
 			}
 		}
-		is_item_valid = { gd_hunpo_valid_sacrifice_trigger = yes }
+		is_item_valid = {
+			is_alive = yes
+			gd_hunpo_valid_sacrifice_trigger = yes
+		}
 	}
 
 	is_shown = {
@@ -67,19 +67,13 @@ gd_hunpo_ritual_decision = {
 	is_valid = {
 		is_at_war = no
 		exists = house
-		custom_tooltip = {
-			text = gd_hunpo_need_sorcerer_tt
-			gd_hunpo_has_sorcerer_trigger = yes
-		}
-		custom_tooltip = {
-			text = gd_hunpo_need_sacrifice_tt
-			any_prisoner = { gd_hunpo_valid_sacrifice_trigger = yes }
-		}
+		gd_hunpo_has_sorcerer_trigger = yes
+		any_prisoner = { gd_hunpo_valid_sacrifice_trigger = yes }
 	}
 	is_valid_showing_failures_only = {
 		is_available_adult = yes
 		custom_tooltip = {
-			text = gd_hunpo_need_sacrifice_tt
+			text = POD_crafting_minigame_must_sacrifice
 			exists = scope:selected_item
 		}
 	}

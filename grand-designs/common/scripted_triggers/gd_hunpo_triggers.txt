@@ -11,23 +11,21 @@ gd_hunpo_can_pursue_trigger = {
 	}
 }
 
-# is the character a blood sorcerer of at least 6th generation
+# is the character an advanced blood sorcerer of at least 6th generation
 gd_hunpo_is_suitable_sorcerer_trigger = {
-	is_adult = yes
-	is_imprisoned = no
-	has_trait = bloodsorcerydiscipline
-	POD_is_vampire_or_abomination_trigger = yes
-	has_trait_rank = {
-		trait = vampgeneration
-		rank <= 6
-	}
+	has_trait = bloodsorceryadvanced
+	vampgeneration_less_or_equal_to_trigger = { LEVEL = 6 } # also checks they have a generation at all
 }
 
-# is the player or one of their courtiers a blood sorcerer of at least 6th generation
+# is the player or one of their courtiers an advanced blood sorcerer of at least 6th generation
 gd_hunpo_has_sorcerer_trigger = {
 	OR = {
 		gd_hunpo_is_suitable_sorcerer_trigger = yes
-		any_courtier = { gd_hunpo_is_suitable_sorcerer_trigger = yes }
+		any_courtier = {
+			is_adult = yes
+			is_imprisoned = no
+			gd_hunpo_is_suitable_sorcerer_trigger = yes
+		}
 	}
 }
 
@@ -58,9 +56,8 @@ gd_hunpo_can_theorise_split_trigger = {
 	}
 }
 
-# checks a character is a living adult that is mortal or mortal adjacent (mortal hunter without true faith)
+# checks a character is an adult that is mortal or mortal adjacent (mortal hunter without true faith)
 gd_hunpo_valid_sacrifice_trigger = {
-	is_alive = yes
 	is_adult = yes
 	OR = { 
 		POD_is_mortal_trigger = yes # iirc just does has_trait = mortal at the moment

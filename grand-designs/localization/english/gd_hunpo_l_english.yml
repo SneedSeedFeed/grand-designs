@@ -36,8 +36,6 @@
  gd_hunpo_ritual_effect_tt: "PLACEHOLDER gd_hunpo_ritual_effect_tt"
 
  gd_hunpo_need_dharma_tt: "[Glossary('Dharma','podgloss.dharma')] is of level 6 or higher"
- gd_hunpo_need_sorcerer_tt: "PLACEHOLDER gd_hunpo_need_sorcerer_tt"
- gd_hunpo_need_sacrifice_tt: "PLACEHOLDER gd_hunpo_need_sacrifice_tt"
 
  gd_hunpo_stay_hun_tt: "PLACEHOLDER gd_hunpo_stay_hun_tt"
  gd_hunpo_play_po_tt: "PLACEHOLDER gd_hunpo_play_po_tt"
